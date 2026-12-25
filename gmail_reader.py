@@ -4,16 +4,18 @@ from gmail_service import get_gmail_service
 def search_emails(query , max_results=5):
     service = get_gmail_service()
 
-    respones = (
+    response = (
         service.users()
         .messages()
         .list(userId='me', q=query, maxResults=max_results)
+        .execute()
     )
+    return response.get('messages', [])
 
     response = respones.get('messages', [])
 
 
-def get_massage(message_id):
+def get_message(message_id):
     service = get_gmail_service()
 
     response = (
@@ -22,6 +24,7 @@ def get_massage(message_id):
         .get(userId='me', id=message_id , format='full')
         .execute()
     )
+    return response
 
 def get_header(headers, name):
     for header in headers:

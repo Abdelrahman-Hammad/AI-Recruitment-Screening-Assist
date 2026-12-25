@@ -14,8 +14,7 @@ def walk_parts(payload):
     yield payload
     for part in payload.get("parts", [])or []:
         yield from walk_parts(part)
-        for part in payload.get("parts", []) or []:
-            yield from walk_parts(part)
+        
 
 
 def is_supported_CV(filename , mime_type):
@@ -47,7 +46,7 @@ def get_cv_attachments(message):
                 "attachment_id": attachment_id,
             }
         )
-        return attachments
+    return attachments
 
 
 def download_attachment(message_id, attachment_id):

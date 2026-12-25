@@ -34,7 +34,7 @@ def extract_cv_text(file_path : str) -> str :
     if extention == ".pdf":
         return extract_text_from_pdf(file_path)
     elif extention == ".docx":
-        return extract_text_from_docx
+        return extract_text_from_docx(file_path)
     else :
         raise ValueError (
             f"Unsuppurted path file type : {extention}"

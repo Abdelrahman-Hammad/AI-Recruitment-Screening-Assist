@@ -4,5 +4,4 @@ from gmail_auth import get_credentials
 
 def get_gmail_service():
     credentials = get_credentials()
-    credentials = get_credentials()
     return build('gmail', 'v1', credentials=credentials)
